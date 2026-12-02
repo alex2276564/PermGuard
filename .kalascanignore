@@ -1,0 +1,4 @@
+# False positive: SecurityUtils.java defines a regex PATTERN that matches
+# suspicious commands (curl, wget, eval, exec, etc.) for input validation.
+# The file does NOT execute these commands — it uses them as detection rules.
+src/main/java/uz/alex2276564/iafurniturebreakrestricter/utils/SecurityUtils.java
