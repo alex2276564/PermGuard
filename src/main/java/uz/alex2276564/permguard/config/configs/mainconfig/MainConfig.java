@@ -110,6 +110,9 @@ public class MainConfig extends OkaeriConfig {
         @Comment("Increase this value (1-3) for shared hosting or unstable network")
         @Comment("Note: Telegram API can sometimes return incorrect responses,")
         @Comment("so it's better to keep this at 0 on stable connections")
+        @Comment("Note: This is NOT a rate-limit workaround — the plugin already")
+        @Comment("handles 429/retry_after timeouts internally. This only helps")
+        @Comment("with bad server network (timeouts, dropped packets).")
         public int maxRetries = 0;
 
         @Comment("")
