@@ -39,7 +39,7 @@ One of the fundamental problems in cybersecurity is **trust factors**. Server ad
 
 **Real-world security incidents that affected Minecraft infrastructure:**
 
-* **Sep 2026 — [AuthMe bypass](https://github.com/AuthMe/AuthMeReloaded/issues/3131):** Race condition in AuthMe's login flow. Two players connecting simultaneously could cause the login to be granted to the wrong player, effectively allowing an unauthenticated session under another user's account.
+* **Sep 2026 — [AuthMe bypass](https://github.com/AuthMe/AuthMeReloaded/issues/3131):** Critical zero-day authentication bypass in AuthMe. A race condition in the login flow allowed an attacker to connect simultaneously as the victim's username — when the victim entered their password, the session was granted to the attacker instead, enabling a full account takeover with no password.
 
 * **June 2025 — [BungeeGuard critical vulnerability](https://github.com/lucko/BungeeGuard/security):** Authorization token leak through LoginSuccess packet. Due to changes in BungeeCord (builds 1756+), BungeeGuard's secret token accidentally leaked to regular players. Velocity networks using BungeeGuard-compatible mode were also vulnerable, allowing attackers to completely bypass backend server authorization by impersonating the proxy.
 
