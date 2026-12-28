@@ -169,6 +169,8 @@ checks permissions when a player joins the server, so if you remove all permissi
 the Axiom mod will not work properly. To make PermGuard and Axiom work together, you can grant yourself the `axiom.*`
 permission on your account (and configure PermGuard not to remove it) to ensure both plugins function correctly.
 
+**AuthMe Compatibility:** On backend servers with AuthMe plugin, AuthMe temporarily strips the vanilla OP flag (`setOp(false)`) the moment an unauthenticated player joins, before `PlayerJoinEvent` fires. This means PermGuard's `*` check won't detect OP because by the time the event handler runs, `hasPermission("*")` already returns `false`. Use LuckPerms for permissions on those servers (without AuthMe, vanilla OP works fine without LuckPerms).
+
 **Performance Optimization:** PermGuard checks permissions synchronously during the player join event. For optimal
 performance, avoid adding unnecessary permissions to the configuration file. Remove any permissions that you don't
 actually need to monitor. For most admin accounts, you can simply use the wildcard permission `*` instead of listing

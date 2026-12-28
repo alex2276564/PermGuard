@@ -44,6 +44,11 @@ restrictedPermissions:
     kickMessage: "<red><bold>⚠ ADMIN ACCESS REVOKED ⚠</bold></red><newline><newline><yellow>Your <red><permission></red> permissions have been revoked.</yellow><newline><gray>Please rejoin and restore them via console.</gray>"
 
   # Example if you use op instead of * in LuckPerms
+  # NOTE: If you use AuthMe without LuckPerms and rely on vanilla OP,
+  # PermGuard will NOT detect OP players because AuthMe temporarily strips
+  # setOp(false) before PlayerJoinEvent fires. In this case, install LuckPerms
+  # and grant permissions through it instead of vanilla OP. Without AuthMe,
+  # vanilla OP + this config works fine without LuckPerms.
   - permission: "*"
     cmd: "deop <player>"
     log: true
